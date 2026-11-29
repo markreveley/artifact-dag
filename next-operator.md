@@ -11,12 +11,12 @@ Read with [`next-agents.md`](next-agents.md).
 ## 1. Say go on the claims-to-code steps
 
 The thread of 3 Nov 2026 settled, in
-[`md/analysis/2026-11-03-claims-to-code-gradient/claims-to-code-gradient.md`](md/analysis/2026-11-03-claims-to-code-gradient/claims-to-code-gradient.md)
+[the `claims-to-code-gradient` analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-03-agent-files-claims-code-identikey/outputs/claims-to-code-gradient/claims-to-code-gradient.md)
 (§6), four steps the agent takes in order once you say so:
 
 1. `ratified: <person>, <date>` on claims: parsed, shown in the viewer, counted by the lint per document.
 2. The source sentence on document claims, and a `stale_claim` lint rule.
-3. Anchor syntax by symbol with a text hash, and the cross-pin check (the code-anchors script a downstream project plans; it lands here). Anchors resolve against universal-ctags output, which gives every symbol an end line in every language with no build ([`md/analysis/2026-11-04-code-graph-alternatives/code-graph-alternatives.md`](md/analysis/2026-11-04-code-graph-alternatives/code-graph-alternatives.md), §4). Graphify was read first ([`md/analysis/2026-11-04-graphify-as-code-graph/graphify-as-code-graph.md`](md/analysis/2026-11-04-graphify-as-code-graph/graphify-as-code-graph.md)) and has no spans; it stays a candidate for references later.
+3. Anchor syntax by symbol with a text hash, and the cross-pin check (the code-anchors script a downstream project plans; it lands here). Anchors resolve against universal-ctags output, which gives every symbol an end line in every language with no build ([the `code-graph-alternatives` analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-04-code-graph-governance-dag-graphify/outputs/code-graph-alternatives/code-graph-alternatives.md), §4). Graphify was read first ([the `graphify-as-code-graph` analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-04-code-graph-governance-dag-graphify/outputs/graphify-as-code-graph/graphify-as-code-graph.md)) and has no spans; it stays a candidate for references later.
 4. `norm` as a used subtype.
 
 Each changes `md/governance/SCHEMA.md` or a CLI, so each is run against both downstream `dag/` folders before merging, as `next-agents.md` says.
@@ -41,7 +41,7 @@ brew install universal-ctags && ctags --version | head -1
 The first line should read `Universal Ctags 6.2.1` or later. Then say so in
 a session: the agent's first run is on both downstream checkouts, counting
 tags and how many of their existing `sources` anchors resolve or are
-ambiguous (`md/analysis/2026-11-04-code-graph-alternatives/code-graph-alternatives.md`,
+ambiguous ([direction: `code-graph-alternatives/code-graph-alternatives.md`](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-04-code-graph-governance-dag-graphify/outputs/code-graph-alternatives/code-graph-alternatives.md),
 §4, item 5). It comes before step 1's anchor work.
 
 ## 4. Answer the governance-as-DAG questions

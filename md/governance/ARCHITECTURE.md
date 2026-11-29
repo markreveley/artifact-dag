@@ -78,7 +78,7 @@ line in over a hundred languages from one binary, with no build and no
 dependency in this repo. Its weakness, overloads under one name, is the case
 the optional line range in the anchor already covers.
 
-**Sources.** `md/analysis/2026-11-03-claims-to-code-gradient/` (the
-gradient and the hash), `md/analysis/2026-11-04-graphify-as-code-graph/`,
-`md/analysis/2026-11-04-code-graph-alternatives/` (the recommendation), and
-the survey `md/research/2026-11-04-code-graph-tools/`.
+**Sources.** [direction: `claims-to-code-gradient/`](https://github.com/markreveley/direction/tree/main/2026/11/2026-11-03-agent-files-claims-code-identikey/outputs/claims-to-code-gradient) (the
+gradient and the hash), [direction: `graphify-as-code-graph/`](https://github.com/markreveley/direction/tree/main/2026/11/2026-11-04-code-graph-governance-dag-graphify/outputs/graphify-as-code-graph),
+[direction: `code-graph-alternatives/`](https://github.com/markreveley/direction/tree/main/2026/11/2026-11-04-code-graph-governance-dag-graphify/outputs/code-graph-alternatives) (the recommendation), and
+the survey [direction: `code-graph-tools/`](https://github.com/markreveley/direction/tree/main/2026/11/2026-11-04-code-graph-governance-dag-graphify/outputs/code-graph-tools).

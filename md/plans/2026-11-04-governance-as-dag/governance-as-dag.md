@@ -1,6 +1,6 @@
 # Governance as a DAG
 
-> Status: proposed · 2026-11-05 · from [governance-as-dag](../../analysis/2026-11-04-governance-as-dag/governance-as-dag.md)
+> Status: proposed · 2026-11-05 · from [governance-as-dag](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-04-code-graph-governance-dag-graphify/outputs/governance-as-dag/governance-as-dag.md)
 
 The complete design for writing repo governance as nodes, inherited across
 the repos that follow repo-template. It is built in full, but enforcement

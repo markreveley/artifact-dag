@@ -23,10 +23,11 @@ and adds nothing. The layout follows
   Example collection: `examples/dag/`. Pilots: `pilot/`. Evals of the DAG
   method: `evals/`; its README says what each eval is and how to run it.
 - `md/`: every document about the repo. `md/governance/` the governing
-  documents, `md/docs/USAGE.md` the user guide, `md/analysis/`,
-  `md/plans/`, `md/issues/`, `md/audits/`, `md/tested/`, and
-  `md/research/` (surveys of outside tools). Each folder's README says what
-  belongs in it.
+  documents, `md/docs/USAGE.md` the user guide, `md/plans/`, `md/issues/`,
+  `md/audits/` and `md/tested/`. Each folder's README says what belongs in
+  it. Analyses and surveys of outside tools are not kept here: they are in
+  the direction repo (repo-template R34), listed under
+  [artifact-dag in its manifest](https://github.com/markreveley/direction/blob/main/MANIFEST.md#artifact-dag).
 - `.claude/skills/dag/SKILL.md`: what Claude does with `dag …` requests in
   a downstream project. It cites the policy; it does not restate it.
 - `LOCAL.md` (git-ignored): the projects that run this code and which of
