@@ -14,7 +14,7 @@ The thread of 3 Nov 2026 settled, in
 [the `claims-to-code-gradient` analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-03-agent-files-claims-code-identikey/outputs/claims-to-code-gradient/claims-to-code-gradient.md)
 (§6), four steps the agent takes in order once you say so:
 
-1. `ratified: <person>, <date>` on claims: parsed, shown in the viewer, counted by the lint per document.
+1. `ratified: <person>, <date>` on claims: parsed and shown in the viewer since 30 Nov 2026 (with `kind`, `said_by`, `made` and the `supersedes` edge; `SCHEMA.md`, "Statements"). Still to do: the lint's count per document.
 2. The source sentence on document claims, and a `stale_claim` lint rule.
 3. Anchor syntax by symbol with a text hash, and the cross-pin check (the code-anchors script a downstream project plans; it lands here). Anchors resolve against universal-ctags output, which gives every symbol an end line in every language with no build ([the `code-graph-alternatives` analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-04-code-graph-governance-dag-graphify/outputs/code-graph-alternatives/code-graph-alternatives.md), §4). Graphify was read first ([the `graphify-as-code-graph` analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-04-code-graph-governance-dag-graphify/outputs/graphify-as-code-graph/graphify-as-code-graph.md)) and has no spans; it stays a candidate for references later.
 4. `norm` as a used subtype.

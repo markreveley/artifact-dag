@@ -36,7 +36,7 @@ and adds nothing. The layout follows
 
 ## Working
 
-- Node v22, no dependencies. `npm test` (83 tests), `npm run check`,
+- Node v22, no dependencies. `npm test` (91 tests), `npm run check`,
   `npm run build`. Tests before a PR.
 - Changes reach `main` through a PR (P10). Worktrees go under
   `.claude/worktrees/` (git-ignored); never touch another session's.

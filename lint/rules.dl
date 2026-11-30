@@ -16,6 +16,7 @@ claim_kind("depends_on").
 claim_kind("supports").
 claim_kind("contradicts").
 claim_kind("refines").
+claim_kind("supersedes").
 claim_link(A) :- claim(A), claim(B), edge(A, B, K), claim_kind(K), A != B.
 claim_link(B) :- claim(A), claim(B), edge(A, B, K), claim_kind(K), A != B.
 

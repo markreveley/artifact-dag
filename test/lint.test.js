@@ -233,3 +233,12 @@ test("README.md files are not nodes, so the CLI agrees with the viewer", async (
   await writeFile(join(dir, "a.md"), "---\nid: def:a\ntype: definition\ntitle: A\n---\n");
   assert.deepEqual(JSON.parse(runCli(dir, "--json").out).nodes.map((n) => n.id), ["def:a"]);
 });
+
+test("isolated_claim: a supersedes edge between two document claims counts as a link", () => {
+  const mk = (id, extra) => ({ path: id.split(":")[1] + ".md",
+    text: `---\nid: ${id}\ntype: claim\ntitle: ${id}\ndocument: tractatus\n${extra}---\nBody.\n` });
+  const linked = parseCollection([mk("claim:picturing", "order: 1\n"), mk("claim:use", "order: 2\nsupersedes: [claim:picturing]\n")]);
+  assert.deepEqual(lint(linked, RULES).filter((f) => f.code === "isolated_claim"), []);
+  const apart = parseCollection([mk("claim:picturing", "order: 1\n"), mk("claim:use", "order: 2\n")]);
+  assert.deepEqual(lint(apart, RULES).filter((f) => f.code === "isolated_claim").map((f) => f.node).sort(), ["claim:picturing", "claim:use"]);
+});

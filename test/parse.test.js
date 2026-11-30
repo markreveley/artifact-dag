@@ -253,3 +253,67 @@ test("an apostrophe inside a word is not a quote", () => {
   assert.deepEqual(fm.aliases, ["Spinoza's Ethics", "the Ethics"]);
   assert.deepEqual(fm.sources, ["Spinoza's Ethics", "quoted # kept"]);
 });
+
+// ---------- who said it, when, ratification and supersession ----------
+
+const claim = (id, extra = "") =>
+  ({ path: id.split(":")[1] + ".md", text: `---\nid: ${id}\ntype: claim\ntitle: ${id}\n${extra}---\nBody.\n` });
+
+test("statement fields: kind, said_by, made and ratified are parsed", () => {
+  const { node, problems } = parseFile("a.md", claim("claim:meaning-is-use",
+    "kind: position\nsaid_by: Wittgenstein\nmade: 1953\nratified: a reader, 2026-11-30\n").text);
+  assert.deepEqual(problems, []);
+  assert.equal(node.kind, "position");
+  assert.equal(node.saidBy, "Wittgenstein");
+  assert.equal(node.made, "1953");
+  assert.deepEqual(node.ratified, { by: "a reader", date: "2026-11-30" });
+  assert.deepEqual(node.supersededBy, []);
+});
+
+test("statement fields are optional and default to empty", () => {
+  const { node, problems } = parseFile("a.md", claim("claim:a").text);
+  assert.deepEqual(problems, []);
+  assert.deepEqual([node.kind, node.saidBy, node.made, node.ratified], ["", "", "", null]);
+});
+
+test("made accepts a year, a month, a day and a day with a time, and nothing else", () => {
+  for (const ok of ["1641", "1641-08", "1641-08-28", "2026-11-23T15:43"]) {
+    const r = parseFile("a.md", claim("claim:a", `made: ${ok}\n`).text);
+    assert.deepEqual(r.problems, [], ok);
+    assert.equal(r.node.made, ok);
+  }
+  for (const bad of ["last week", "28-08-1641", "1641-8-28", "2026-11-23 15:43"]) {
+    const r = parseFile("a.md", claim("claim:a", `made: ${bad}\n`).text);
+    assert.deepEqual(r.problems.map((p) => p.code), ["bad_date"], bad);
+    assert.equal(r.node.made, "");
+  }
+});
+
+test("ratified must be a person and a date", () => {
+  for (const bad of ["yes", "a reader", "a reader, soon"]) {
+    const r = parseFile("a.md", claim("claim:a", `ratified: ${bad}\n`).text);
+    assert.deepEqual(r.problems.map((p) => p.code), ["bad_ratified"], bad);
+    assert.equal(r.node.ratified, null);
+  }
+});
+
+test("supersedes is an edge, and the replaced node is told what replaced it", () => {
+  const g = parseCollection([
+    claim("claim:meaning-is-picturing", "made: 1921\n"),
+    claim("claim:meaning-is-use", "made: 1953\nsupersedes: [claim:meaning-is-picturing]\n"),
+  ]);
+  assert.deepEqual(g.problems, []);
+  assert.deepEqual(g.edges, [{ from: "claim:meaning-is-use", to: "claim:meaning-is-picturing", kind: "supersedes" }]);
+  const old = g.nodes.find((n) => n.id === "claim:meaning-is-picturing");
+  assert.deepEqual(old.supersededBy, ["claim:meaning-is-use"]);
+  assert.deepEqual(g.nodes.find((n) => n.id === "claim:meaning-is-use").supersededBy, []);
+});
+
+test("supersedes written as one id is still a list, and must not cycle", () => {
+  const g = parseCollection([
+    claim("claim:a", "supersedes: claim:b\n"),
+    claim("claim:b", "supersedes: claim:a\n"),
+  ]);
+  assert.equal(g.edges.length, 2);
+  assert.deepEqual(g.problems.map((p) => p.code), ["cycle"]);
+});
