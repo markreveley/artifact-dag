@@ -111,6 +111,7 @@
   .edge.supports { stroke: var(--good); }
   .edge.contradicts { stroke: var(--bad); stroke-dasharray: 6 4; }
   .edge.refines { stroke-dasharray: 2 3; }
+  .edge.supersedes { stroke: var(--bad); stroke-width: 2.5; }
   .edge.topics { stroke: var(--res); opacity: 0.6; }
   .edge.mentions, .edge.about { opacity: 0.4; }
   .edge.dim { opacity: 0.08; }
@@ -193,7 +194,7 @@
     <div class="legend">
       <span><i></i>uses</span><span><i style="border-top-width:3px"></i>depends on</span>
       <span><i class="good"></i>supports</span><span><i class="bad dashed"></i>contradicts</span>
-      <span><i class="dotted"></i>refines</span><span><i style="border-color:var(--res)"></i>topics</span><span><i class="faint"></i>mentions / about</span>
+      <span><i class="dotted"></i>refines</span><span><i class="bad"></i>supersedes</span><span><i style="border-color:var(--res)"></i>topics</span><span><i class="faint"></i>mentions / about</span>
     </div>
     <button class="btn fit" id="fit">Fit</button>
   </div>
@@ -473,6 +474,7 @@ function renderPane() {
     <div class="eyebrow"><span class="pill ${n.type}">${esc(n.subtype || n.type)}</span>${n.aliases.length ? esc(n.aliases.join(" · ")) : ""}</div>
     <h2>${esc(n.title)}</h2>
     <div class="id">${esc(n.id)}</div>
+    ${statement(n, ref, esc)}
     ${docNav(n, ref, esc)}
     ${links(n, esc)}
     <div class="value">${n.value ? renderMarkdown(n.value, nodeById) : "<p class=\"empty\">No body text.</p>"}</div>
@@ -492,6 +494,18 @@ function links(n, esc) {
   const a = (label, u) => `<li><span class="kind">${label}</span><a class="out" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a></li>`;
   const items = [safe(n.url) && a("url", n.url), safe(n.hackerNews) && a("hacker news", n.hackerNews)].filter(Boolean);
   return items.length ? `<h3>Links</h3><ul class="list">${items.join("")}</ul>` : "";
+}
+
+// Who made a statement and when, whether a person has ratified the node,
+// and what replaced it. Empty for a node that carries none of these.
+function statement(n, ref, esc) {
+  const said = [n.kind, n.saidBy && "said by " + n.saidBy, n.made].filter(Boolean).map(esc).join(" · ");
+  const lines = [];
+  if (said) lines.push(said);
+  if (n.ratified) lines.push(`ratified by ${esc(n.ratified.by)}, ${esc(n.ratified.date)}`);
+  else if (said && n.type === "claim") lines.push("not ratified");
+  if (n.supersededBy && n.supersededBy.length) lines.push("superseded by " + n.supersededBy.map(ref).join(", "));
+  return lines.map((l) => `<div class="id">${l}</div>`).join("");
 }
 
 function docNav(n, ref, esc) {

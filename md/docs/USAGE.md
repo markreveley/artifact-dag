@@ -61,6 +61,11 @@ or the shorter command forms below. Claude writes or changes the file,
 runs the validator and reports. Changes go to the project's repo through
 its usual review (a PR).
 
+A claim that records what somebody said at a time carries `kind`, `said_by`
+and `made`, is replaced by a later claim that `supersedes` it, and is
+unverified until it has `ratified: <person>, <date>`
+(`md/governance/SCHEMA.md`, "Statements").
+
 ## Checking the graph (dagcheck)
 
 ```sh
@@ -96,7 +101,7 @@ unambiguous.
 | `dag add def <term>` | creates `dag/definitions/<slug>.md`, drafting the meta-definition from the request or asking for it |
 | `dag add claim <statement>` | creates `dag/claims/<slug>.md`, subtype `proposition` unless told, with `subject` set when it is clear |
 | `dag add res <url>` | creates `dag/resources/<slug>.md` with a short overview, filed under the definitions in its `topics` |
-| `dag link <id> <kind> <id>` | adds the second id to the first node's `<kind>` list (`uses`, `depends_on`, `supports`, `contradicts`, `refines`, `topics`), e.g. `dag link claim:x uses def:y` |
+| `dag link <id> <kind> <id>` | adds the second id to the first node's `<kind>` list (`uses`, `depends_on`, `supports`, `contradicts`, `refines`, `topics`, `supersedes`), e.g. `dag link claim:x uses def:y` |
 | `dag unlink <id> <kind> <id>` | removes it |
 | `dag rename <id> <new-id>` | renames the file and id, and rewrites every reference to it in `dag/` |
 | `dag externals` | lists ids linked but not defined here (the validator's `external` notes) |

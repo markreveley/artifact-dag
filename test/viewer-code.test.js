@@ -47,3 +47,13 @@ test("markdown: paragraphs, code, bold and italic", () => {
   assert.equal(renderMarkdown("One *a* **b**\nline.\n\n`c`", () => null), "<p>One <em>a</em> <strong>b</strong> line.</p><p><code>c</code></p>");
   assert.equal(escapeHtml(`&<>"`), "&amp;&lt;&gt;&quot;");
 });
+
+test("merge: a claim in one project can supersede a claim in another", () => {
+  const g = mergeSources([
+    { slug: "one", files: [node("claim:meaning-is-picturing", "claim")] },
+    { slug: "two", files: [node("claim:meaning-is-use", "claim", "supersedes: [claim:meaning-is-picturing]\n")] },
+  ]);
+  assert.deepEqual(g.external, []);
+  assert.deepEqual(g.nodes.map((n) => `${n.id}<${n.supersededBy.join(",")}`),
+    ["claim:meaning-is-picturing<claim:meaning-is-use", "claim:meaning-is-use<"]);
+});

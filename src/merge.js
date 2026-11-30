@@ -37,6 +37,10 @@ export function mergeSources(sources) {
       if (!seen.has(k)) { seen.add(k); edges.push(e); }
     }
   }
+  // What replaced a node is derived over the joined graph, so that a claim in
+  // one project can supersede a claim in another.
+  for (const n of nodes) n.supersededBy = [];
+  for (const e of edges) if (e.kind === "supersedes" && byId.has(e.to) && byId.has(e.from)) byId.get(e.to).supersededBy.push(e.from);
   const external = [...new Set(edges.map((e) => e.to).filter((id) => !byId.has(id)))].sort();
   for (const id of external) problems.push({ level: "info", code: "external", path: "", message: `"${id}" is linked but defined in no project here` });
   for (const cycle of findCycles(byId.keys(), edges)) {

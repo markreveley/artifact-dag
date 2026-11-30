@@ -56,13 +56,14 @@ Explicit edges come from these frontmatter fields, each a list of ids:
 | `contradicts`| this claim is evidence against that claim            |
 | `refines`    | this node is a narrower version of that node         |
 | `topics`     | this resource is about that definition               |
+| `supersedes` | this node replaces that node, which no longer holds  |
 
 Inline wikilinks in the body, `[[def:entropy]]`, add a `mentions` edge. The
 display text form `[[def:entropy|the entropy]]` is also accepted.
 
-`uses`, `depends_on`, `supports`, `refines` and `topics` are expected to form
-a DAG; the validator reports cycles over those five. `contradicts` and `mentions`
-are allowed to cycle.
+`uses`, `depends_on`, `supports`, `refines`, `topics` and `supersedes` are
+expected to form a DAG; the validator reports cycles over those six.
+`contradicts` and `mentions` are allowed to cycle.
 
 ## Definition
 
@@ -153,6 +154,45 @@ viewer shows each resource hanging off the terms it is filed under. Other
 fields a collection finds useful (`added`, `status`) are allowed; the parser
 keeps only the ones listed under Parsed shape.
 
+## Statements: who said it, when, and what replaced it
+
+A claim can record a statement somebody made at a time, so that a collection
+can show what was held at a date and what replaced it. Four optional fields
+and one edge, allowed on any node:
+
+```yaml
+---
+id: claim:meaning-is-use
+type: claim
+subtype: proposition
+title: The meaning of a word is its use in the language
+kind: position
+said_by: Wittgenstein
+made: 1953
+supersedes: [claim:meaning-is-picturing]
+ratified: a reader, 2026-11-30
+---
+For a large class of cases, the meaning of a word is its use in the language.
+```
+
+- `kind` is a free label for what sort of statement it is: `decision`,
+  `fact`, `feeling`, `hypothetical` are in use. It is separate from
+  `subtype`, which says what role the claim plays in an argument.
+- `said_by` names who made the statement.
+- `made` is when it was made: `YYYY`, `YYYY-MM`, `YYYY-MM-DD` or
+  `YYYY-MM-DDTHH:MM`. Anything else is reported as `bad_date`.
+- `supersedes` lists the nodes this one replaces. A node is never edited to
+  say it was replaced: the node that replaces it says so, and the parser
+  gives the replaced node a `supersededBy` list. To withdraw a statement,
+  write the statement that withdraws it and have it supersede the old one.
+- `ratified` is `<person>, <date>`: that person read the node against its
+  source on that date and accepted it, with the edges the file declares
+  (`POLICY.md`, P6). Anything else is reported as `bad_ratified`. A node
+  without the field is unverified.
+
+A node that `supersedes` another usually `contradicts` it too; `supersedes`
+says which of the two holds now.
+
 ## Recording link decisions: not_links
 
 ```yaml
@@ -223,6 +263,8 @@ that takes one value (`title: [a, b]`) as `bad_field`.
 {
   nodes: [{ id, type, subtype, title, aliases, tags, sources, subject,
             document, section, order, url, hackerNews, notLinks,
+            kind, saidBy, made, ratified: { by, date } | null,
+            supersededBy: [id, ...],
             value, subdefinitions: [{ source, text }], path }],
   edges: [{ from, to, kind }],          // kind: uses | depends_on | topics | ...
   problems: [{ level, code, path, message }],

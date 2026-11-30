@@ -50,8 +50,9 @@ it as atomic (P3) and faithful (P4). It is a separate act from reviewing the
 PR that adds the file: the review checks that the file is well formed and
 its links resolve; it does not vouch for the claim. *Why:* a claim that
 persists, gets linked to and shows up in glossaries must say whether anyone
-stands behind it. *Checked by:* the `ratified` field, planned (same
-analysis); until then, nothing.
+stands behind it. *Checked by:* the `ratified` field (`SCHEMA.md`,
+"Statements"), which the parser reads and the viewer shows; a count of
+unratified claims per document in the lint is planned (same analysis).
 
 **P7. A lint finding is decided by a person.** For each finding, read the
 node and either add the edge or record with `not_links` that the word means

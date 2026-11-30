@@ -9,12 +9,15 @@ export const TYPES = {
   resource: { prefix: "res", required: ["url"] },
 };
 
-export const EDGE_FIELDS = ["uses", "depends_on", "supports", "contradicts", "refines", "topics"];
+export const EDGE_FIELDS = ["uses", "depends_on", "supports", "contradicts", "refines", "topics", "supersedes"];
 // Edge kinds that are required to be acyclic.
-export const DAG_KINDS = new Set(["uses", "depends_on", "supports", "refines", "topics"]);
+export const DAG_KINDS = new Set(["uses", "depends_on", "supports", "refines", "topics", "supersedes"]);
 
 const ID_RE = /^([a-z]+):([a-z0-9]+(?:-[a-z0-9]+)*)$/;
 const WIKILINK_RE = /\[\[([^\]|]+?)(?:\|[^\]]*)?\]\]/g;
+// A year, a month, a day, or a day with a time: 1641, 1641-08, 1641-08-28, 1641-08-28T09:30.
+const DATE_RE = /^\d{4}(?:-\d{2}(?:-\d{2}(?:T\d{2}:\d{2})?)?)?$/;
+const RATIFIED_RE = /^(.+?),\s*(\S+)$/;
 
 export function parseId(id) {
   const m = ID_RE.exec(id || "");
@@ -50,7 +53,8 @@ function parseSubdefinitions(section) {
 
 // Frontmatter fields that take one value. A list there is reported and
 // joined, so the rest of the checks still run instead of crashing later.
-const SCALAR_FIELDS = ["id", "type", "title", "subtype", "subject", "document", "section", "order", "url", "hacker_news"];
+const SCALAR_FIELDS = ["id", "type", "title", "subtype", "subject", "document", "section", "order", "url", "hacker_news",
+  "kind", "said_by", "made", "ratified"];
 
 export function parseFile(path, text) {
   const problems = [];
@@ -79,6 +83,14 @@ export function parseFile(path, text) {
     problem("bad_order", `order "${s.order}" is not a whole number`);
   if (pid && typeDef && pid.prefix !== typeDef.prefix)
     problem("prefix_mismatch", `id "${s.id}" should start with "${typeDef.prefix}:" for type ${s.type}`);
+  if (s.made && !DATE_RE.test(s.made))
+    problem("bad_date", `made "${s.made}" is not YYYY, YYYY-MM, YYYY-MM-DD or YYYY-MM-DDTHH:MM`);
+  let ratified = null;
+  if (s.ratified) {
+    const m = RATIFIED_RE.exec(s.ratified);
+    if (m && DATE_RE.test(m[2])) ratified = { by: m[1].trim(), date: m[2] };
+    else problem("bad_ratified", `ratified "${s.ratified}" is not "<person>, <date>"`);
+  }
 
   const { value, sections } = splitBody(body);
   const subSection = sections.find((sec) => /^sub-?definitions$/i.test(sec.title));
@@ -97,6 +109,11 @@ export function parseFile(path, text) {
     order: /^\d+$/.test(s.order || "") ? Number(s.order) : null,
     url: s.url || "",
     hackerNews: s.hacker_news || "",
+    kind: s.kind || "",
+    saidBy: s.said_by || "",
+    made: DATE_RE.test(s.made || "") ? s.made : "",
+    ratified,
+    supersededBy: [],
     value,
     subdefinitions: subSection ? parseSubdefinitions(subSection) : [],
     notLinks: fm.not_links || [],
@@ -187,6 +204,9 @@ export function parseCollection(files) {
   }
   const external = new Set();
   for (const e of edges) if (!byId.has(e.to)) external.add(e.to);
+  // A node is never edited to say it was replaced: the node that replaces it
+  // says so, and the replaced node's state is derived here.
+  for (const e of edges) if (e.kind === "supersedes" && byId.has(e.to) && byId.has(e.from)) byId.get(e.to).supersededBy.push(e.from);
   for (const id of [...external].sort()) {
     problems.push({ level: "info", code: "external", path: "",
       message: `"${id}" is linked but not in this collection` });
