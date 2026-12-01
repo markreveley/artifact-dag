@@ -1,14 +1,23 @@
 ---
 type: handoff
 audience: operator
-updated: 2026-11-05
+updated: 2026-11-30
 ---
 
 # Next steps for the operator
 
 Read with [`next-agents.md`](next-agents.md).
 
-## 1. Say go on the claims-to-code steps
+## 1. Check the Statements change against the downstream projects
+
+The fields for who said a claim, when, what kind it is and who ratified it, and the `supersedes` edge (`md/governance/SCHEMA.md`, "Statements"), are on `main` (PR #46) without the two checks that need this machine:
+
+- **P8.** Run both downstream `dag/` folders and the downstream glossary check with `main`'s code and compare with the commit before the merge (`AGENTS.md`, "Working"; `LOCAL.md` says where they are). Every addition is optional. The one thing to look for: a downstream node that already has a field named `kind`, `said_by`, `made`, `ratified` or `supersedes` is now read under the new rules, and a malformed `made` or `ratified` is an error.
+- **P9.** Run the private-terms scan over the PR's files. Its examples and tests use Wittgenstein.
+
+Say what each shows.
+
+## 2. Say go on the claims-to-code steps
 
 The thread of 3 Nov 2026 settled, in
 [the `claims-to-code-gradient` analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-03-agent-files-claims-code-identikey/outputs/claims-to-code-gradient/claims-to-code-gradient.md)
@@ -21,14 +30,14 @@ The thread of 3 Nov 2026 settled, in
 
 Each changes `md/governance/SCHEMA.md` or a CLI, so each is run against both downstream `dag/` folders before merging, as `next-agents.md` says.
 
-## 2. Say when to run the Spinoza pilot
+## 3. Say when to run the Spinoza pilot
 
 It is confirmed and amended (`pilot/2026-11-02-spinoza-one-claim/README.md`,
 "Amendment"). Start a session, run `/start`, and say "run it". You'll be
 needed to ratify the blind decomposer's claims and predicate lines (steps 1
 and 2) and at step 6.
 
-## 3. Install universal-ctags
+## 4. Install universal-ctags
 
 Claim anchors resolve against its output (`md/governance/ARCHITECTURE.md`,
 D1). The machine has only macOS's BSD `ctags`, which lacks JSON output and
@@ -42,9 +51,9 @@ The first line should read `Universal Ctags 6.2.1` or later. Then say so in
 a session: the agent's first run is on both downstream checkouts, counting
 tags and how many of their existing `sources` anchors resolve or are
 ambiguous ([direction: `code-graph-alternatives/code-graph-alternatives.md`](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-04-code-graph-governance-dag-graphify/outputs/code-graph-alternatives/code-graph-alternatives.md),
-§4, item 5). It comes before step 1's anchor work.
+§4, item 5). It comes before step 2's anchor work.
 
-## 4. Answer the governance-as-DAG questions
+## 5. Answer the governance-as-DAG questions
 
 [`md/plans/2026-11-04-governance-as-dag/governance-as-dag.md`](md/plans/2026-11-04-governance-as-dag/governance-as-dag.md)
 designs governance as inherited nodes with generated `POLICY.md` views.
@@ -54,7 +63,7 @@ track `main` (pin), `POLICY.md` hand-edited until the generator exists
 (yes), and the order against the claims-to-code steps (their `ratified`
 step first). Then say go.
 
-## 5. (optional) Delete the old raw export
+## 6. (optional) Delete the old raw export
 
 `.local/2026-11-02-library-pilot-run.raw-export.md` (git-ignored) is the
 `/export` the first thread file was made from. thread-archive now holds that
