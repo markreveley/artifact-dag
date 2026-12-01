@@ -1,6 +1,6 @@
 # artifact-dag: architecture
 
-> Status: draft v1 · 2026-11-04 · §1 to §4 describe what is built; D1 is decided and not built, gated by universal-ctags being installed (`next-operator.md`, step 3)
+> Status: draft v1 · 2026-11-04 · §1 to §4 describe what is built; D1 is decided and not built, gated by universal-ctags being installed (`next.md`, step 4)
 
 ## 1. Thesis
 
@@ -45,6 +45,8 @@ id (P2).
 
 ### D1. Claim anchors resolve against universal-ctags; references wait
 
+*accepted · 2026-11-04 · analysis: [code-graph-alternatives](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-04-code-graph-governance-dag-graphify/outputs/code-graph-alternatives/code-graph-alternatives.md) · thread: none*
+
 Decided by the operator, 4 Nov 2026. Not built.
 
 **The choice.** A claim's code anchor resolves against the JSON that
@@ -55,7 +57,7 @@ evidence and the rest go to a person. An anchor that matches no tag, or
 several, is reported for a person, never marked stale (P7). The ctags output
 is not committed. A tool for references across files (which code no claim
 covers, what a change affects) is not chosen until that work is scheduled.
-The anchor's written form is still an open question in `next-operator.md`.
+The anchor's written form is still an open question in `next.md`.
 
 **The alternatives, and why they lost.**
 

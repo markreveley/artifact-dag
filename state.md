@@ -1,14 +1,14 @@
 ---
 type: handoff
-audience: agent
-updated: 2026-11-05
+updated: 2026-11-30
 ---
 
-# Next steps for the agent
+# State
 
-Read with [`next-operator.md`](next-operator.md). Rewrite both at the end of each thread; delete finished steps.
+> What is true now, and nothing else: no history (git has it) and no next steps (`next.md`). `/end` rewrites this file (repo-template R30).
 
-## State
+## Now
+
 - The repo names no other project. The projects that run this code, and which of them run it in CI, are in the git-ignored `LOCAL.md` on the owner's machine (the README says so). Treat `SCHEMA.md` and the CLIs as contracts: a breaking change breaks a downstream CI that runs `main`.
 - `tutorial/` is gone (PR #20, 2 Nov 2026): the tutorial builder lives in its own public repo, and both downstream projects build from it. The README's History section records the move.
 - Pilots live in `pilot/`: `README.md` says what a pilot is and how to run one, `PROCEDURE.md` is the procedure under test (atomic claims, a vocabulary of predicates, rules written blind of the examples, a blind English restatement, examples run against the rules, the ratifier comparing English with English), `procedure.mjs` its tools. One folder per instance holds that pilot's question, material and results. Keep the two apart: no instance results in `pilot/README.md` or `PROCEDURE.md`.
@@ -25,18 +25,10 @@ Read with [`next-operator.md`](next-operator.md). Rewrite both at the end of eac
 - The two audits of 2 Nov 2026 (PRs #35 and #36) are written up in `md/audits/`; the three findings they left open (the dagre script's missing integrity hash, duplicated wikilink and escaping code, a redundant predicate in the reference pilot) are in `md/issues/`.
 - Other sessions run at the same time, in `.claude/worktrees/` here and in the downstream repos. On 2 Nov 2026 one was changing `bin/dag-to-glossary.js` on the `glossary-introduced-in-bold` worktree branch and committing to the downstream project while this repo was being reviewed, so the downstream glossary check went from 0 to 6 out of date on `main` itself mid-session. Before calling a downstream difference a regression, rerun the check with `main`'s code (a scratch `git worktree add` of `main` outside the repo) and look at `git worktree list` here and the downstream repo's `git log`. Never touch another session's worktree.
 
+- The Statements fields (`kind`, `said_by`, `made`, `ratified`) and the `supersedes` edge are on `main` (PR #46), unchecked against the downstream projects and unscanned for private terms: `next.md` step 1. A third collection uses them: the `dag/` folder of the direction repo, which holds its owner's decisions as claims. Its viewer is its own page, built in direction; it reads a `## Restatement` section from a claim's file, which the parser here does not surface.
+
 ## Environment facts
+
 - Durable facts (node version, tests, the contract check against downstream, worktrees, the thread archive and the private-terms scan, pilot agents, the auto-mode classifier, headless Chrome, zsh) are in `AGENTS.md`. Read it; this section holds only what is not there.
 - The five downstream references to the schema (two `AGENTS.md`, one `readme.md`, two `ARCHITECTURE.md`, in four other repos) were repointed to `md/governance/SCHEMA.md` on 4 Nov 2026 (operator's decision), committed and pushed on `main` in each of those repos.
-
-## Next, in order
-1. (when the operator says; the ctags run waits on the operator installing universal-ctags, `next-operator.md` step 3) The claims-to-code steps, in the order [direction: `claims-to-code-gradient/claims-to-code-gradient.md`](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-03-agent-files-claims-code-identikey/outputs/claims-to-code-gradient/claims-to-code-gradient.md) §6 gives them: `ratified` (parsed and shown in the viewer since 30 Nov 2026, with `kind`, `said_by`, `made` and the `supersedes` edge, `SCHEMA.md` "Statements"; the lint count per document is still to do); the source sentence on document claims and a `stale_claim` rule; anchors by symbol with a text hash and the cross-pin check; `norm` as a used subtype. Each touches `md/governance/SCHEMA.md` or a CLI (P8): run both downstream `dag/` folders and the glossary check against `main` before merging. The operator's answers to the questions in `next-operator.md` (where the sentence lives, the anchor form, code-to-claims) fix the designs; until then, the forms stated there are the plan. Anchors in step three resolve against universal-ctags JSON (`--fields=+ne`) on the pinned checkout (decision D1 in `md/governance/ARCHITECTURE.md`), hashing each symbol's lines, replacing the gradient analysis's recommendation 5 ([direction: `code-graph-alternatives/code-graph-alternatives.md`](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-04-code-graph-governance-dag-graphify/outputs/code-graph-alternatives/code-graph-alternatives.md), §4). First run it on both downstream checkouts and record tag counts and how many existing `sources` anchors resolve or are ambiguous. References (SCIP or Graphify) wait until code-to-claims coverage is scheduled. If Graphify is ever run, never run its `install`: it writes agent hooks that deny file reads.
-2. (when the operator says) Run the Spinoza pilot, following `pilot/README.md`, "Running one": `blind … - D` for steps 1 and 2 (from `task.md` and `source.md`), the operator ratifies claims and predicate lines, then `blind` A, B and C, then step 6 with the operator. Save every answer in `runs/`, record each run's model, and note any output that names the objection or Leibniz (README, "Amendment"). The blind decomposer's output counts for measure 2 (operator, 2 Nov 2026). Record results in the instance README.
-3. When a downstream project's claims start describing a policy that also ships as Datalog, that is the trigger to pilot formal text on its `norm` claims (README, "Paused: formal text on nodes"; `pilot/2026-11-02-formal-nodes/README.md`, "What would reopen it").
-4. (when the operator says) Governance as a DAG: [`md/plans/2026-11-04-governance-as-dag/governance-as-dag.md`](md/plans/2026-11-04-governance-as-dag/governance-as-dag.md), steps 2 to 6 after claims-to-code step 1 (`ratified`). Rules become `norm` claims, records become `observation` claims, checks are resources: no schema change until step 7 (enforcement), which is last by the operator's lean (4 Nov 2026). The global collection's home and the pin are the operator's questions in `next-operator.md`. Findings behind it: [the `governance-as-dag` analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-04-code-graph-governance-dag-graphify/outputs/governance-as-dag/governance-as-dag.md). P1 already allows its generated `POLICY.md`; once governance-as-dag D1 (nodes the source, prose a generated view) is accepted and built, it moves to ARCHITECTURE.md as the next decision.
-5. (optional, when there is time) Vendor dagre into the viewer so a built page lays out offline. Today the page loads dagre from cdnjs and, without a network, falls back to a simple layered layout (README, "The viewer"). A downstream project raised it on 2 Nov 2026; the README's sentence changes with it. It closes `md/issues/2026-11-02-dagre-without-integrity.md`.
-
-Settled 2 Nov 2026, so not a step: the viewer stays in this repo and each project builds and publishes its own page (README, "The viewer").
-
-## Pending operator decisions
-- Whether the Spinoza pilot gets a control run (the same procedure on a proposition with no known flaw) before or beside the Proposition V run. Raised by the second audit; recorded in the pilot README under "Noted before the run". The measures and stopping rule stand either way.
+- Settled 2 Nov 2026, so not a step: the viewer stays in this repo and each project builds and publishes its own page (README, "The viewer").
