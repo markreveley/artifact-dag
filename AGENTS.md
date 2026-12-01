@@ -8,9 +8,10 @@ and adds nothing. The layout follows
 ## Read first
 
 1. `README.md`: what the repo is and the table of what is where.
-2. `next-agents.md` and `next-operator.md`: where the last thread stopped.
-   `/start` reads them; `/end` rewrites them. What to work on comes from
-   `next-agents.md`.
+2. `state.md` (what is true now) and `next.md` (what to do next, in
+   order): where the last thread stopped. `/start` reads them; `/end`
+   rewrites them. What to work on comes from `next.md`. Change `next.md`
+   with `/update-next` (repo-template R30).
 3. `md/governance/POLICY.md` before any change: its rules are numbered
    (`P8`) and cited below. `md/governance/SCHEMA.md` before touching a
    node, the parser or a CLI. `md/governance/ARCHITECTURE.md` before changing how
@@ -45,8 +46,8 @@ and adds nothing. The layout follows
   `dag-to-glossary`, run both downstream `dag/` folders and the downstream
   glossary check against `main` and compare; `LOCAL.md` says where they
   are.
-- Threads are archived at `/end` into the private `thread-archive` repo,
-  under `threads/artifact-dag/`, unredacted, not into this repo. The
+- Threads are archived with `/archive-thread` to the private direction
+  repo, unredacted, not into this repo (repo-template R21). The
   private names and terms for the P9 scan are in `.local/private-terms.json`
   (git-ignored, main checkout only).
 

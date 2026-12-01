@@ -66,13 +66,13 @@ where each `not_links` entry is visible.
 format, to `dagcheck`, `build-viewer` or `dag-to-glossary` breaks a
 downstream CI that runs `main`. Run both downstream `dag/` folders and the
 glossary check against `main` before merging such a change. *Checked by:*
-the agent, before the PR; `next-agents.md` says how.
+the agent, before the PR; `AGENTS.md` says how.
 
 **P9. The repo names no other project.** It is public. The projects that run
 this code are listed in the git-ignored `LOCAL.md`; a detail that
 identifies a private project even with its name cut (its stack, its policy
 language) is cut too. Threads, which name them freely, are kept in the
-private thread-archive repo, never here (repo-template guideline 10).
+private direction repo, never here (repo-template R21).
 *Checked by:* a scan of every tracked file against the private names and
 terms in the git-ignored `.local/private-terms.json` (its `replace` and
 `check` patterns, as case-insensitive regexes), before a PR and after a
@@ -82,6 +82,6 @@ term is added.
 and opens the PR. *Checked by:* GitHub.
 
 **P11. An analysis holds no open question.** Findings and recommendations
-only. A question that blocks the next step goes in `next-operator.md`; any
+only. A question that blocks the next step is an `(operator)` step in `next.md`; any
 other, in a plan linked from it. This is the global rule
 (`~/.dotfiles/agents/AGENTS.md`, "Docs"). *Checked by:* review.

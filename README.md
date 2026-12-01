@@ -37,7 +37,7 @@ and view the graph. The rest of this file is for someone working on the code.
 | `.claude/skills/dag/` | what Claude does with `dag …` requests                   |
 | `evals/`           | evals of the DAG method, added in commit `fa3db1d`: prose against assertion graphs as context for a model, and a reasoning comparison a person runs; its README says what each is and how to run it |
 | `pilot/`           | pilots: bounded tests of a method before it is built in. What a pilot is and how to run one (`pilot/README.md`), the procedure under test (`pilot/PROCEDURE.md`) and its tools, and one folder per pilot |
-| `next-agents.md`, `next-operator.md` | the handoff between working threads: next steps for the agent and for the operator, rewritten at the end of each thread |
+| `state.md`, `next.md` | the handoff between working threads: what is true now, and the ordered list of next steps, each saying whose it is; rewritten at the end of each thread |
 
 Working threads are archived in a separate private repo, not here.
 
