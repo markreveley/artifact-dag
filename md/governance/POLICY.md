@@ -38,7 +38,7 @@ matters is shown by its edges, not by leaving it out.
 *Why:* a decomposer who rewords a statement has already chosen a reading of
 it, and a claim that quotes its source can be checked against the source in
 seconds, by a person or a lint rule. *Checked by:* ratification; a
-`stale_claim` lint rule is planned ([direction: `claims-to-code-gradient/`](https://github.com/markreveley/direction/tree/main/2026/11/2026-11-03-agent-files-claims-code-identikey/outputs/claims-to-code-gradient)).
+`stale_claim` lint rule is planned (the `claims-to-code-gradient` analysis).
 
 **P5. A claim written by an agent is legal and expected.** Extraction is the
 normal way claims enter a collection. *Checked by:* nothing; this is a

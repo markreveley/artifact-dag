@@ -27,8 +27,8 @@ and adds nothing. The layout follows
   documents, `md/docs/USAGE.md` the user guide, `md/plans/`, `md/issues/`,
   `md/audits/` and `md/tested/`. Each folder's README says what belongs in
   it. Analyses and surveys of outside tools are not kept here: they are in
-  the direction repo (repo-template R34), listed under
-  [artifact-dag in its manifest](https://github.com/markreveley/direction/blob/main/MANIFEST.md#artifact-dag).
+  the archive repo (repo-template R34), which lists them under this repo;
+  nothing here links there (repo-template R40).
 - `.claude/skills/dag/SKILL.md`: what Claude does with `dag …` requests in
   a downstream project. It cites the policy; it does not restate it.
 - `LOCAL.md` (git-ignored): the projects that run this code and which of
@@ -52,6 +52,10 @@ and adds nothing. The layout follows
   (git-ignored, main checkout only).
 - Archive repo: named in `LOCAL.md` (repo-template R39): this repo is
   public and names no other project (P9).
+- No tracked file here links into the archive repo; it links here
+  (repo-template R40). The analysis, thread and claims behind a decision
+  or plan are listed there, and the agent that writes the decision or plan
+  adds its entry there (repo-template R41).
 
 ## This repo's own rules
 
