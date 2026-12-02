@@ -3,8 +3,8 @@
 The documents about this repo and its work, in the layout
 [repo-template](https://github.com/markreveley/repo-template) sets: its
 six default folders, each with a README. Analyses and surveys of outside
-tools are not kept here: they are in the direction repo (repo-template R34),
-listed under [artifact-dag in direction's manifest](https://github.com/markreveley/direction/blob/main/MANIFEST.md#artifact-dag).
+tools are not kept here: they are in the archive repo (repo-template R34),
+which lists them under this repo; nothing here links there (repo-template R40).
 
 | folder | holds | file name |
 |---|---|---|

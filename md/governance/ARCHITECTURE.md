@@ -45,7 +45,7 @@ id (P2).
 
 ### D1. Claim anchors resolve against universal-ctags; references wait
 
-*accepted · 2026-11-04 · analysis: [code-graph-alternatives](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-04-code-graph-governance-dag-graphify/outputs/code-graph-alternatives/code-graph-alternatives.md) · thread: none · claims: none*
+*accepted · 2026-11-04*
 
 Decided by the operator, 4 Nov 2026. Not built.
 
@@ -80,7 +80,7 @@ line in over a hundred languages from one binary, with no build and no
 dependency in this repo. Its weakness, overloads under one name, is the case
 the optional line range in the anchor already covers.
 
-**Sources.** [direction: `claims-to-code-gradient/`](https://github.com/markreveley/direction/tree/main/2026/11/2026-11-03-agent-files-claims-code-identikey/outputs/claims-to-code-gradient) (the
-gradient and the hash), [direction: `graphify-as-code-graph/`](https://github.com/markreveley/direction/tree/main/2026/11/2026-11-04-code-graph-governance-dag-graphify/outputs/graphify-as-code-graph),
-[direction: `code-graph-alternatives/`](https://github.com/markreveley/direction/tree/main/2026/11/2026-11-04-code-graph-governance-dag-graphify/outputs/code-graph-alternatives) (the recommendation), and
-the survey [direction: `code-graph-tools/`](https://github.com/markreveley/direction/tree/main/2026/11/2026-11-04-code-graph-governance-dag-graphify/outputs/code-graph-tools).
+**Sources.** the `claims-to-code-gradient` analysis (the
+gradient and the hash), the `graphify-as-code-graph` analysis,
+the `code-graph-alternatives` analysis (the recommendation), and
+the survey `code-graph-tools`, all in the archive repo, which lists them against this decision.
