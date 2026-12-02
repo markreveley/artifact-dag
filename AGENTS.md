@@ -50,6 +50,8 @@ and adds nothing. The layout follows
   repo, unredacted, not into this repo (repo-template R21). The
   private names and terms for the P9 scan are in `.local/private-terms.json`
   (git-ignored, main checkout only).
+- Archive repo: named in `LOCAL.md` (repo-template R39): this repo is
+  public and names no other project (P9).
 
 ## This repo's own rules
 
@@ -60,6 +62,10 @@ and adds nothing. The layout follows
   (propositions, credences, grounds, a scale of assent); keep new examples
   in that register. Examples drawn from a project's own domain identified
   it (P9).
+
+## Exceptions to repo-template
+
+- R29: changes reach `main` through a pull request, not a direct push (P10).
 
 ## Gotchas
 
