@@ -45,7 +45,7 @@ id (P2).
 
 ### D1. Claim anchors resolve against universal-ctags; references wait
 
-*accepted · 2026-11-04 · analysis: [code-graph-alternatives](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-04-code-graph-governance-dag-graphify/outputs/code-graph-alternatives/code-graph-alternatives.md) · thread: none*
+*accepted · 2026-11-04 · analysis: [code-graph-alternatives](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-04-code-graph-governance-dag-graphify/outputs/code-graph-alternatives/code-graph-alternatives.md) · thread: none · claims: none*
 
 Decided by the operator, 4 Nov 2026. Not built.
 
